@@ -12,7 +12,7 @@ func _ready() -> void:
 		cooldown_bar.value = 100
 
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if cooldown_bar and timer and not timer.is_stopped():
 		cooldown_bar.value = 100 - ((timer.time_left / timer.wait_time) * 100)
 	else:

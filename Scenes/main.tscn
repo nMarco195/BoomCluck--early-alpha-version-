@@ -165,5 +165,10 @@ transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 1.1075506, 1.7455163, -23.015
 [node name="Box2" parent="Barrieres" unique_id=1733051486 instance=ExtResource("2_bo1nx")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2558112, 2.058571, 4.593279)
 
+[node name="CameraPivot" type="Node3D" parent="." unique_id=1411520866]
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot" unique_id=162785261]
+transform = Transform3D(-1, -7.5710346e-08, 4.3711385e-08, 0, 0.49999997, 0.86602545, -8.742278e-08, 0.86602545, -0.49999997, 0, 6.495537, -4.215287)
+
 [connection signal="button_down" from="CanvasLayer/GameOverScreen/RestartButton" to="CanvasLayer/GameOverScreen/RestartButton" method="_on_button_down"]
 [connection signal="pressed" from="CanvasLayer/GameOverScreen/RestartButton" to="CanvasLayer/GameOverScreen/RestartButton" method="_on_pressed"]
