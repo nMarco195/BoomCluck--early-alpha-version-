@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://cu3k0kjf5bbv2"]
+
+[ext_resource type="PackedScene" uid="uid://cx7hh6n4fqv3e" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://b6ogsaqyy77tx" path="res://Scenes/box.tscn" id="2_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://ckcj308xjnpxm" path="res://UI/target.png" id="3_8gbba"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7u77a"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_jjgbg"]
+sky_material = SubResource("ProceduralSkyMaterial_7u77a")
+
+[sub_resource type="Environment" id="Environment_bo1nx"]
+background_mode = 2
+sky = SubResource("Sky_jjgbg")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7u77a"]
+size = Vector3(1.9943848, 0.0034255981, 2.0004883)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjgbg"]
+diffuse_mode = 3
+albedo_color = Color(0.30731326, 0.82443595, 0.45431465, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jjgbg"]
+material = SubResource("StandardMaterial3D_jjgbg")
+
+[node name="Main" type="Node3D" unique_id=2088944442]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2060191494]
+environment = SubResource("Environment_bo1nx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2103767160]
+transform = Transform3D(0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, -0.49999997, 0.49999997, 0, 0, 0)
+shadow_enabled = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=448533179]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1911494628]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, -0.055, -0.03383583, -0.027)
+shape = SubResource("BoxShape3D_7u77a")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D" unique_id=1910830797]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0.0043845493, 0.0007893562, 0.0026855469)
+mesh = SubResource("PlaneMesh_jjgbg")
+
+[node name="Player" parent="." unique_id=1589109215 instance=ExtResource("1_jjgbg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5230424, 0)
+
+[node name="Box" parent="." unique_id=1500249019 instance=ExtResource("2_bo1nx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1075506, 1.7455163, -5.0932236)
+
+[node name="Box2" parent="." unique_id=1733051486 instance=ExtResource("2_bo1nx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2558112, 2.058571, 4.593279)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=365779522]
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=980224108]
+offset_left = -1.0
+offset_top = 3.0
+offset_right = 99.0
+offset_bottom = 103.0
+fill_mode = 4
+texture_under = ExtResource("3_8gbba")

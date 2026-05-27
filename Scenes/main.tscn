@@ -1,0 +1,169 @@
+[gd_scene format=3 uid="uid://cu3k0kjf5bbv2"]
+
+[ext_resource type="PackedScene" uid="uid://cx7hh6n4fqv3e" path="res://Scenes/player.tscn" id="1_jjgbg"]
+[ext_resource type="PackedScene" uid="uid://b6ogsaqyy77tx" path="res://Scenes/box.tscn" id="2_bo1nx"]
+[ext_resource type="Texture2D" uid="uid://8p7wcimb8gbj" path="res://UI/big-egg.png" id="3_8gbba"]
+[ext_resource type="Texture2D" uid="uid://cvflnnyvis7c1" path="res://UI/BarV5_Bar.png" id="4_kry3j"]
+[ext_resource type="Script" uid="uid://b7can1xgvkw02" path="res://Scripts/Lose_screen.gd" id="5_21xkr"]
+[ext_resource type="Texture2D" uid="uid://c2m6sme0ii1yb" path="res://UI/BarV6_ProgressBar.png" id="5_kry3j"]
+[ext_resource type="Script" uid="uid://c8ou4wi11h338" path="res://Scripts/reload_scene.gd" id="6_6bp64"]
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_7u77a"]
+sky_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+ground_horizon_color = Color(0.66224277, 0.6717428, 0.6867428, 1)
+
+[sub_resource type="Sky" id="Sky_jjgbg"]
+sky_material = SubResource("ProceduralSkyMaterial_7u77a")
+
+[sub_resource type="Environment" id="Environment_bo1nx"]
+background_mode = 2
+sky = SubResource("Sky_jjgbg")
+tonemap_mode = 2
+glow_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_7u77a"]
+size = Vector3(1.9943848, 0.0018348694, 2.0004883)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jjgbg"]
+diffuse_mode = 3
+albedo_color = Color(0.30731326, 0.82443595, 0.45431465, 1)
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_jjgbg"]
+material = SubResource("StandardMaterial3D_jjgbg")
+
+[node name="Main" type="Node3D" unique_id=2088944442]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=2060191494]
+environment = SubResource("Environment_bo1nx")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2103767160]
+transform = Transform3D(0.70710677, -0.49999997, 0.49999997, 0, 0.70710677, 0.70710677, -0.70710677, -0.49999997, 0.49999997, 0, 0, 0)
+shadow_enabled = true
+
+[node name="StaticBody3D" type="StaticBody3D" parent="." unique_id=448533179]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 0, 0, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D" unique_id=1911494628]
+transform = Transform3D(30, 0, 0, 0, 30, 0, 0, 0, 30, -0.055000003, -0.05769676, -0.027)
+shape = SubResource("BoxShape3D_7u77a")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D/CollisionShape3D" unique_id=1910830797]
+transform = Transform3D(0.9999999, 0, 0, 0, 0.9999999, 0, 0, 0, 0.9999999, 0.0043845493, 0.0007893562, 0.0026855469)
+mesh = SubResource("PlaneMesh_jjgbg")
+
+[node name="Player" parent="." unique_id=1589109215 instance=ExtResource("1_jjgbg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.083933, 0.24734306, 0)
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=365779522]
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=980224108]
+offset_left = 15.0
+offset_top = 27.0
+offset_right = 104.0
+offset_bottom = 120.0
+value = 2.0
+fill_mode = 4
+radial_initial_angle = 360.0
+nine_patch_stretch = true
+texture_under = ExtResource("3_8gbba")
+texture_progress = ExtResource("3_8gbba")
+tint_under = Color(0.2469503, 0.2469503, 0.24695024, 1)
+
+[node name="HealthBar" type="TextureProgressBar" parent="CanvasLayer" unique_id=1890377978]
+offset_left = 87.0
+offset_top = 173.0
+offset_right = 279.0
+offset_bottom = 205.0
+rotation = 1.5707964
+scale = Vector2(1.6273308, 1.6595838)
+value = 60.0
+fill_mode = 1
+nine_patch_stretch = true
+texture_under = ExtResource("4_kry3j")
+texture_progress = ExtResource("5_kry3j")
+
+[node name="GameOverScreen" type="Control" parent="CanvasLayer" unique_id=84366038]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1210.0
+offset_bottom = 676.0
+script = ExtResource("5_21xkr")
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer/GameOverScreen" unique_id=1688862412]
+layout_mode = 0
+offset_right = 1158.0
+offset_bottom = 657.0
+color = Color(0.2, 0.2, 0.2, 0.9764706)
+
+[node name="Label" type="Label" parent="CanvasLayer/GameOverScreen" unique_id=2036598701]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -217.0
+offset_top = -111.5
+offset_right = 217.0
+offset_bottom = 111.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 80
+text = "Game Over
+"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RestartButton" type="Button" parent="CanvasLayer/GameOverScreen" unique_id=1357419640]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -135.0
+offset_top = 36.0
+offset_right = 151.0
+offset_bottom = 117.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 30
+text = "Restart
+"
+script = ExtResource("6_6bp64")
+
+[node name="Barrieres" type="Node3D" parent="." unique_id=726422770]
+
+[node name="Box3" parent="Barrieres" unique_id=1578748960 instance=ExtResource("2_bo1nx")]
+transform = Transform3D(1, 0, 0, 0, 7.5263324, 0, 0, 0, 79.06138, 61.012306, 3.7695007, -10.186447)
+
+[node name="Box4" parent="Barrieres" unique_id=409058339 instance=ExtResource("2_bo1nx")]
+transform = Transform3D(1, 0, 0, 0, 7.5263324, 0, 0, 0, 79.06138, -13.684036, 3.7695007, -10.186447)
+
+[node name="Box5" parent="Barrieres" unique_id=217441088 instance=ExtResource("2_bo1nx")]
+transform = Transform3D(-4.371139e-08, 0, -79.06138, 0, 7.5263324, 0, 1, 0, -3.4558825e-06, 23.173542, 3.7695007, -47.547775)
+
+[node name="Box6" parent="Barrieres" unique_id=579879226 instance=ExtResource("2_bo1nx")]
+transform = Transform3D(-4.371139e-08, 0, -79.06138, 0, 7.5263324, 0, 1, 0, -3.4558825e-06, 23.173542, 3.7695007, 27.21762)
+
+[node name="Box7" parent="Barrieres" unique_id=1682094758 instance=ExtResource("2_bo1nx")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 13.986574, 1.7455163, -23.059301)
+
+[node name="Box8" parent="Barrieres" unique_id=1621721411 instance=ExtResource("2_bo1nx")]
+transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 13.986574, 1.7455163, -2.2410488)
+
+[node name="Box9" parent="Barrieres" unique_id=735716864 instance=ExtResource("2_bo1nx")]
+transform = Transform3D(5, 0, 0, 0, 5, 0, 0, 0, 5, 20.517483, 1.7455163, -12.941634)
+
+[node name="Box10" parent="Barrieres" unique_id=936468995 instance=ExtResource("2_bo1nx")]
+transform = Transform3D(6, 0, 0, 0, 6, 0, 0, 0, 6, 29.324022, 5.553833, -1.3869019)
+
+[node name="Box" parent="Barrieres" unique_id=1500249019 instance=ExtResource("2_bo1nx")]
+transform = Transform3D(4, 0, 0, 0, 4, 0, 0, 0, 4, 1.1075506, 1.7455163, -23.015259)
+
+[node name="Box2" parent="Barrieres" unique_id=1733051486 instance=ExtResource("2_bo1nx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.2558112, 2.058571, 4.593279)
+
+[connection signal="button_down" from="CanvasLayer/GameOverScreen/RestartButton" to="CanvasLayer/GameOverScreen/RestartButton" method="_on_button_down"]
+[connection signal="pressed" from="CanvasLayer/GameOverScreen/RestartButton" to="CanvasLayer/GameOverScreen/RestartButton" method="_on_pressed"]

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bjhwd3dkfhjp3"]
+
+[ext_resource type="Script" uid="uid://dbf3aw7ldam7x" path="res://Scripts/explosion_summoner.gd" id="1_jdgtd"]
+[ext_resource type="PackedScene" uid="uid://r5naui3mc80h" path="res://Scenes/Particles/explosion.tscn" id="2_1iuog"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_w3ai0"]
+radius = 0.45361328
+height = 1.2263184
+
+[sub_resource type="SphereMesh" id="SphereMesh_6upkn"]
+
+[node name="Egg" type="Node3D" unique_id=962636668]
+transform = Transform3D(0.17580672, 0.09535199, 0, -0.09535199, 0.17580672, 0, 0, 0, 0.2, 0, 0, 0)
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=25150710]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=453400981]
+transform = Transform3D(0.99999887, -2.0861626e-06, 0, 2.0861626e-06, 0.99999887, 0, 0, 0, 1, -2.415618e-09, -0.00085449277, 0)
+shape = SubResource("CapsuleShape3D_w3ai0")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D" unique_id=1821831444]
+transform = Transform3D(1, 0, 0, 0, 1.2692752, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("SphereMesh_6upkn")
+
+[node name="Explosion" parent="RigidBody3D" unique_id=689830285 instance=ExtResource("2_1iuog")]
+transform = Transform3D(5, -1.0430814e-06, 0, 1.0430814e-06, 5, 0, 0, 0, 5, -1.7407459, 3.2095265, 0)
+
+[node name="ExplosionSummoner" type="Node3D" parent="." unique_id=1240955433]
+transform = Transform3D(0.9999999, -5.9604645e-08, 0, 5.9604645e-08, 0.9999999, 0, 0, 0, 1, -0.9770055, 1.8013687, 0)
+script = ExtResource("1_jdgtd")
+
+[node name="Timer" type="Timer" parent="ExplosionSummoner" unique_id=1374088741]
+wait_time = 3.0
+one_shot = true
+autostart = true
+
+[connection signal="explosion_finished" from="RigidBody3D/Explosion" to="ExplosionSummoner" method="_on_explosion_explosion_finished"]
+[connection signal="timeout" from="ExplosionSummoner/Timer" to="ExplosionSummoner" method="_on_timer_timeout"]

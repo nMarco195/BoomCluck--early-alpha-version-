@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://b6ogsaqyy77tx"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_p6ket"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_xkb4e"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p6ket"]
+diffuse_mode = 3
+albedo_color = Color(1, 0, 0.043137256, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ego7h"]
+material = SubResource("StandardMaterial3D_p6ket")
+
+[node name="Box" type="Node3D" unique_id=1500249019]
+
+[node name="RigidBody3D" type="RigidBody3D" parent="." unique_id=1245943100]
+physics_material_override = SubResource("PhysicsMaterial_p6ket")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D" unique_id=1194397521]
+shape = SubResource("BoxShape3D_xkb4e")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RigidBody3D/CollisionShape3D" unique_id=873194573]
+mesh = SubResource("BoxMesh_ego7h")
